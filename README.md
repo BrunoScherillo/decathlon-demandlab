@@ -1,6 +1,6 @@
 # Decathlon DemandLab
 
-**Previsione della domanda e gestione delle scorte**
+**Previsione della domanda e pianificazione delle scorte**
 
 Decathlon DemandLab è un progetto universitario realizzato con **Python** e **Streamlit**. Il suo scopo è mostrare come si può prevedere la richiesta di alcuni prodotti e come queste previsioni possono aiutare a organizzare le scorte di magazzino.
 
@@ -22,7 +22,7 @@ Decathlon DemandLab è un progetto universitario realizzato con **Python** e **S
 
 ## Cosa fa il progetto
 
-L'applicazione analizza la domanda di quattro articoli sportivi:
+L'applicazione analizza la domanda di quattro articoli:
 
 | Prodotto | Tipo di domanda simulata |
 | --- | --- |
@@ -38,7 +38,7 @@ La dashboard permette di:
 - confrontare quattro modi diversi di prevedere la domanda;
 - individuare il metodo con l'errore medio più basso;
 - prevedere la domanda dei successivi 12 mesi;
-- cambiare alcuni parametri, come variabilità, trend, stagionalità e tempi di consegna;
+- cambiare alcuni parametri, come variabilità, trend e stagionalità;
 - vedere come cambiano le scorte nello scenario iniziale e in quello modificato;
 - scaricare un file CSV con le previsioni.
 
@@ -138,7 +138,7 @@ Entrambi i passaggi sono **facoltativi**.
 python generate_data.py
 ```
 
-Lo script usa un valore casuale iniziale fisso (`2026`), quindi genera sempre gli stessi dati. Non serve eseguirlo ogni volta che si apre la dashboard: il CSV è già incluso nel progetto.
+Lo script genera sempre gli stessi dati. Non serve eseguirlo ogni volta che si apre la dashboard: il CSV è già incluso nel progetto.
 
 **Eseguire i test.** Per verificare alcune funzioni del programma:
 
@@ -155,6 +155,6 @@ Il progetto confronta questi quattro metodi:
 - media mobile a 3 mesi;
 - smorzamento esponenziale;
 - trend lineare;
-- metodo Naive stagionale a 12 mesi.
+- naive stagionale a 12 mesi.
 
 Per confrontarli vengono usati gli ultimi 12 mesi della serie storica, facendo previsioni senza utilizzare dati dei mesi successivi. Il programma sceglie il metodo con il **MAE più basso**. Nella sezione dei dettagli sono visibili anche **RMSE** e **sMAPE**, altri due valori utili per valutare gli errori.
